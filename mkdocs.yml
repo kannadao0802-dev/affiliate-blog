@@ -1,57 +1,61 @@
 site_name: トレンドナビゲーター - 厳選アイテム速報
 site_description: カメラ・釣り具・コスメ・ゲーミングデバイスの最新情報と徹底レビューをお届けするメディア
 site_url: https://example.com
-
 theme:
   name: material
   language: ja
   features:
-    - navigation.tabs # 上部タブ
-    - navigation.sections # 左サイドバーのセクション
-    - navigation.top # トップへ戻る
-    - navigation.footer # 記事下部の「次へ」「前へ」リンク（回遊性UP）
-    - search.suggest # 検索サジェスト
-    - search.highlight # 検索キーワードハイライト
-    - header.autohide
-    - content.code.copy
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - navigation.footer
+  - search.suggest
+  - search.highlight
+  - header.autohide
+  - content.code.copy
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: deep orange
-      toggle:
-        icon: material/weather-night
-        name: ダークモード
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: deep orange
-      toggle:
-        icon: material/weather-sunny
-        name: ライトモード
+  - media: '(prefers-color-scheme: light)'
+    scheme: default
+    primary: indigo
+    accent: deep orange
+    toggle:
+      icon: material/weather-night
+      name: ダークモード
+  - media: '(prefers-color-scheme: dark)'
+    scheme: slate
+    primary: indigo
+    accent: deep orange
+    toggle:
+      icon: material/weather-sunny
+      name: ライトモード
   font:
-    text: "Noto Sans JP"
-    code: "Fira Code"
-
+    text: Noto Sans JP
+    code: Fira Code
 extra_css:
-  - stylesheets/extra.css
-
+- stylesheets/extra.css
 copyright: Copyright &copy; 2026 トレンドナビゲーター All Rights Reserved.
-
 extra:
   social:
-    - icon: fontawesome/brands/twitter
-      link: https://twitter.com/
-      name: 公式Twitter
-    - icon: fontawesome/brands/instagram
-      link: https://instagram.com/
-      name: 公式Instagram
-
+  - icon: fontawesome/brands/twitter
+    link: https://twitter.com/
+    name: 公式Twitter
+  - icon: fontawesome/brands/instagram
+    link: https://instagram.com/
+    name: 公式Instagram
 nav:
-  - トップページ: index.md
-  - 最新ニュース一覧:
-    - カメラ最新情報: カメラ_latest.md
-    - 釣り具最新情報: 釣り具_latest.md
-    - コスメ最新情報: コスメ_latest.md
-    - ゲーミング最新情報: ゲーミングデバイス_latest.md
-    - ゲームソフト最新情報: ゲームソフト_latest.md
+- 全体のトップページ: index.md
+- カメラ:
+  - カメラのトップページ: カメラ/index.md
+  - α9 III登場！グローバルシャッター搭載で歪みゼロの革命カメラ: カメラ/20260831_latest.md
+- 釣り具:
+  - 釣り具のトップページ: 釣り具/index.md
+  - シマノ26ステラがついに登場！最高峰リールの進化点と魅力を徹底解説: 釣り具/20260831_latest.md
+- コスメ:
+  - コスメのトップページ: コスメ/index.md
+  - 2026秋の新作保湿リップ決定版！乾燥に負けないおすすめ人気3選: コスメ/20260831_latest.md
+- ゲーミングデバイス:
+  - ゲーミングデバイスのトップページ: ゲーミングデバイス/index.md
+  - 驚異の49g！Logicool新作超軽量ワイヤレスゲーミングマウス誕生: ゲーミングデバイス/20260831_latest.md
+- ゲームソフト:
+  - ゲームソフトのトップページ: ゲームソフト/index.md
+  - ファンタジーワールドIXの発売日はいつ？新システムと魅力を徹底解説: ゲームソフト/20260831_latest.md
