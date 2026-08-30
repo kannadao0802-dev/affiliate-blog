@@ -3,50 +3,13 @@ title: トレンドナビゲーターへようこそ！
 hide:
   - navigation
 ---
-
 # 🌟 今話題の最新トレンドをいち早くお届け！
-
-毎日自動更新！各ジャンルの専門情報をチェックしましょう。
-
 <div class="grid cards" style="margin-top: 30px;">
   <ul>
-    <li>
-      <a href="カメラ/">
-        <strong>【カメラ】の最新情報を見る</strong>
-        <p>クリックしてカテゴリトップへ移動</p>
-      </a>
-    </li>
-    <li>
-      <a href="釣り具/">
-        <strong>【釣り具】の最新情報を見る</strong>
-        <p>クリックしてカテゴリトップへ移動</p>
-      </a>
-    </li>
-    <li>
-      <a href="コスメ/">
-        <strong>【コスメ】の最新情報を見る</strong>
-        <p>クリックしてカテゴリトップへ移動</p>
-      </a>
-    </li>
-    <li>
-      <a href="ゲーミングデバイス/">
-        <strong>【ゲーミングデバイス】の最新情報を見る</strong>
-        <p>クリックしてカテゴリトップへ移動</p>
-      </a>
-    </li>
-    <li>
-      <a href="ゲームソフト/">
-        <strong>【ゲームソフト】の最新情報を見る</strong>
-        <p>クリックしてカテゴリトップへ移動</p>
-      </a>
-    </li>
+    <li><a href="camera/index.html"><strong>【カメラ】の最新情報を見る</strong></a></li>
+    <li><a href="fishing/index.html"><strong>【釣り具】の最新情報を見る</strong></a></li>
+    <li><a href="cosmetics/index.html"><strong>【コスメ】の最新情報を見る</strong></a></li>
+    <li><a href="gaming/index.html"><strong>【ゲーミングデバイス】の最新情報を見る</strong></a></li>
+    <li><a href="game/index.html"><strong>【ゲームソフト】の最新情報を見る</strong></a></li>
   </ul>
 </div>
-
-## 📌 最新記事ピックアップ
-
-- **カメラ**: [α9 III登場！グローバルシャッター搭載で歪みゼロの革命カメラ](カメラ/20260831_latest.md)
-- **釣り具**: [シマノ26ステラがついに登場！最高峰リールの進化点と魅力を徹底解説](釣り具/20260831_latest.md)
-- **コスメ**: [2026秋の新作保湿リップ決定版！乾燥に負けないおすすめ人気3選](コスメ/20260831_latest.md)
-- **ゲーミングデバイス**: [驚異の49g！Logicool新作超軽量ワイヤレスゲーミングマウス誕生](ゲーミングデバイス/20260831_latest.md)
-- **ゲームソフト**: [ファンタジーワールドIXの発売日はいつ？新システムと魅力を徹底解説](ゲームソフト/20260831_latest.md)

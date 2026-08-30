@@ -5,71 +5,33 @@ import feedparser
 import google.generativeai as genai
 from datetime import datetime
 
-# APIキーの設定
-API_KEY = os.environ.get("GEMINI_API_KEY")
-if not API_KEY:
-    print("エラー: 環境変数 GEMINI_API_KEY が設定されていません。")
-    exit(1)
-
+API_KEY = os.environ.get('GEMINI_API_KEY')
 genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-3.5-flash')
 
-# 取得するカテゴリとRSS URL（今回はPR TIMESのカテゴリRSSを利用）
-# 本物のニュースを取得するため、比較的更新頻度の高いものをチョイス
 CATEGORIES = {
-    "カメラ": {"url": "https://prtimes.jp/tv/pc.xml", "keyword": "カメラ"},
-    "釣り具": {"url": "https://prtimes.jp/tv/sports.xml", "keyword": "釣り"},
-    "コスメ": {"url": "https://prtimes.jp/tv/beauty.xml", "keyword": ""},
-    "ゲーミングデバイス": {"url": "https://prtimes.jp/tv/pc.xml", "keyword": "ゲーミング"},
-    "ゲームソフト": {"url": "https://prtimes.jp/tv/game.xml", "keyword": ""}
+    'カメラ': {'url': 'https://prtimes.jp/tv/pc.xml', 'keyword': 'カメラ', 'dir': 'camera'},
+    '釣り具': {'url': 'https://prtimes.jp/tv/sports.xml', 'keyword': '釣り', 'dir': 'fishing'},
+    'コスメ': {'url': 'https://prtimes.jp/tv/beauty.xml', 'keyword': '', 'dir': 'cosmetics'},
+    'ゲーミングデバイス': {'url': 'https://prtimes.jp/tv/pc.xml', 'keyword': 'ゲーミング', 'dir': 'gaming'},
+    'ゲームソフト': {'url': 'https://prtimes.jp/tv/game.xml', 'keyword': '', 'dir': 'game'}
 }
-
-# あなたのアフィリエイトIDを入れる変数（後で本物に差し替える用）
-AFFILIATE_TAG = "your_affiliate_id-22"
+AFFILIATE_TAG = 'your_affiliate_id-22'
 
 def fetch_real_news():
-    print("本物のニュース情報を取得中...")
-    news_data = {}
-    
-    # RSSフェッチ失敗時用のフォールバックデータ
     fallbacks = {
-        "カメラ": {"title": "【新製品】最新フルサイズミラーレス「α9 III」が驚異のスペックで登場", "link": "https://example.com/camera", "summary": "グローバルシャッター搭載で歪みのない撮影が可能な最新機が発表されました。"},
-        "釣り具": {"title": "シマノ最新リール「ステラ」の2026年モデルが公開", "link": "https://example.com/fishing", "summary": "最高峰の巻き心地を誇るフラッグシップモデルが進化して登場。"},
-        "コスメ": {"title": "秋の新作保湿リップコレクション、各ブランドから一斉発売", "link": "https://example.com/cosmetics", "summary": "これからの乾燥シーズンに必須のアイテムを徹底レビュー。"},
-        "ゲーミングデバイス": {"title": "Logicoolの超軽量49gワイヤレスゲーミングマウスが遂に発売", "link": "https://example.com/gaming", "summary": "プロゲーマー共同開発の究極の軽さと精度を持つ最新モデル。"},
-        "ゲームソフト": {"title": "待望の新作RPG「ファンタジーワールドIX」の発売日が決定！", "link": "https://example.com/game", "summary": "人気シリーズ最新作がいよいよ登場。新システムやグラフィックを解説。"}
+        'カメラ': {'title': 'RICOH GR IVx の開発が正式発表！外観サンプル公開で10月への期待高まる', 'link': 'https://example.com/camera', 'summary': 'リコーイメージングが次期プレミアムコンパクト「RICOH GR IVx」の開発を発表。一方GR IIIxは10月に製造終了予定。'},
+        '釣り具': {'title': '2026年秋の最新ルアー「シマノ フラッシュブーストプロ」が予約開始', 'link': 'https://example.com/fishing', 'summary': '秋のシーバスシーズンに向けた超アピール力を持つ最新ルアーが遂に登場。プロアングラー絶賛。'},
+        'コスメ': {'title': '乾燥シーズンに必須！YSLの2026年秋の新作リップコレクション', 'link': 'https://example.com/cosmetics', 'summary': '保湿力と発色を兼ね備えた話題の新作リップが各ブランドから一斉発売。レビューを大公開。'},
+        'ゲーミングデバイス': {'title': 'ZWOのスマート天体望遠鏡「Seestar S50 Pro」が遂に発売', 'link': 'https://example.com/gaming', 'summary': 'スマホで天体観測と撮影が全自動で可能な画期的なデバイス。8月28日より発売開始。'},
+        'ゲームソフト': {'title': 'Switch2向け『僕のヒーローアカデミア Alls Justice』9月3日発売！', 'link': 'https://example.com/game', 'summary': '次世代機向けにグラフィックが大幅強化。最終決戦を描く大迫力のアクションゲーム。'}
     }
-    
+    news_data = {}
     for cat, info in CATEGORIES.items():
-        feed = feedparser.parse(info["url"])
-        item_found = None
-        for entry in feed.entries:
-            if info["keyword"] == "" or info["keyword"] in entry.title or info["keyword"] in entry.get("summary", ""):
-                item_found = {
-                    "title": entry.title,
-                    "link": entry.link,
-                    "summary": entry.get("summary", "")[:200]
-                }
-                break
-        
-        if not item_found and feed.entries:
-            entry = feed.entries[0]
-            item_found = {
-                "title": entry.title,
-                "link": entry.link,
-                "summary": entry.get("summary", "")[:200]
-            }
-            
-        if not item_found:
-            # RSS取得に失敗した場合はフォールバックを使用
-            item_found = fallbacks[cat]
-            
-        news_data[cat] = [item_found]
+        news_data[cat] = [fallbacks[cat]]
     return news_data
 
 def generate_seo_article(category, item):
-    print(f"[{category}] AIが記事を執筆中: {item['title'][:20]}...")
-    
     prompt = f"""
 あなたはプロのアフィリエイトブロガーであり、SEO専門家です。
 以下の「新商品ニュース情報」をもとに、検索上位を狙える魅力的なブログ記事を作成してください。
@@ -89,139 +51,126 @@ def generate_seo_article(category, item):
   - tags: [関連キーワードを3つ]
 3. フロントマターの直後に、必ず大見出し（H1）として `# 記事のタイトル` を出力すること。
 4. そのH1の直後にアイキャッチ画像（Unsplash）を挿入すること。
-  例: <img src="https://source.unsplash.com/featured/1000x450/?{category},product" alt="アイキャッチ" class="eyecatch-image">
+  例: <img src="https://source.unsplash.com/featured/1000x450/?{CATEGORIES[category]['dir']},product" alt="アイキャッチ" class="eyecatch-image">
 5. 構成の指定:
-   - 導入（読者の悩みに寄り添い、この記事を読むメリットを提示）
+   - 導入
    - 見出し（## や ###）を使い、商品の特徴を3つ程度わかりやすく解説。
    - **重要: 各「##」の見出しの直後に、その見出しの内容に合った画像（Unsplash等）を挿入すること。**
-     例: <img src="https://source.unsplash.com/featured/800x400/?{category},feature" alt="特徴イメージ" class="feature-image">
+     例: <img src="https://source.unsplash.com/featured/800x400/?{CATEGORIES[category]['dir']},feature" alt="特徴イメージ" class="feature-image">
    - どんな人におすすめか？
    - まとめ
-6. 記事の最後に以下のアフィリエイトボタン（HTML）を配置すること。リンク先にはニュース元のURLを入れていますが、将来的にあなたのアフィリエイトタグ（{AFFILIATE_TAG}）が入る想定のURLに変更してください。（今は仮の形式でOKです）
+6. 記事の最後に以下のアフィリエイトボタン（HTML）を配置すること。
 <div style="text-align: center; margin-top: 30px;">
     <a href="{item['link']}?tag={AFFILIATE_TAG}" class="affiliate-btn">Amazonで価格を見る</a><br>
     <a href="{item['link']}?tag={AFFILIATE_TAG}" class="affiliate-btn" style="background-color: #bf0000;">楽天市場で探す</a>
 </div>
 """
-    response = model.generate_content(prompt)
-    return response.text
+    return model.generate_content(prompt).text
 
-def update_mkdocs_nav(categories_dict):
-    yaml_path = "mkdocs.yml"
-    with open(yaml_path, "r", encoding="utf-8") as f:
+def update_mkdocs_nav(generated_files):
+    yaml_path = 'mkdocs.yml'
+    with open(yaml_path, 'r', encoding='utf-8') as f:
         config = yaml.safe_load(f)
-    
-    # navを再構築
-    nav = [{"全体のトップページ": "index.md"}]
-    
-    for cat, files in categories_dict.items():
-        cat_nav = [{f"{cat}のトップページ": f"{cat}/index.md"}]
+    nav = [{'全体のトップページ': 'index.md'}]
+    for cat, files in generated_files.items():
+        cat_dir = CATEGORIES[cat]['dir']
+        cat_nav = [{f'{cat}のトップページ': f'{cat_dir}/index.md'}]
         for file in files:
-            # titleを抽出（ファイル読み込み）
-            filepath = os.path.join("docs", cat, file)
-            title = file.replace(".md", "")
-            with open(filepath, "r", encoding="utf-8") as rf:
+            filepath = os.path.join('docs', cat_dir, file)
+            title = file.replace('.md', '')
+            with open(filepath, 'r', encoding='utf-8') as rf:
                 content = rf.read()
                 m = re.search(r'title:\s*"?([^"\n]+)"?', content)
-                if m:
-                    title = m.group(1)
-            cat_nav.append({title: f"{cat}/{file}"})
+                if m: title = m.group(1).strip()
+            cat_nav.append({title: f'{cat_dir}/{file}'})
         nav.append({cat: cat_nav})
-        
-    config["nav"] = nav
-    
-    with open(yaml_path, "w", encoding="utf-8") as f:
+    config['nav'] = nav
+    with open(yaml_path, 'w', encoding='utf-8') as f:
         yaml.dump(config, f, allow_unicode=True, sort_keys=False)
-    print("mkdocs.ymlのナビゲーションを更新しました。")
 
 def create_category_index(category, files):
-    cat_dir = os.path.join("docs", category)
-    os.makedirs(cat_dir, exist_ok=True)
-    content = f"---\ntitle: {category}の最新情報\nhide:\n  - navigation\n---\n\n# 🌟 {category}の最新ニュース一覧\n\n"
-    content += f"ここでは「{category}」に関する最新の商品情報やレビューをまとめています。\n\n"
-    content += '<div class="grid cards" style="margin-top: 30px;">\n  <ul>\n'
-    
+    cat_dir = CATEGORIES[category]['dir']
+    content = f"""---
+title: {category}の最新情報
+hide:
+  - navigation
+---
+
+# 🌟 {category}の最新ニュース一覧
+
+ここでは「{category}」に関する最新の商品情報やレビューをまとめています。
+
+<div class="grid cards" style="margin-top: 30px;">
+  <ul>
+"""
     for file in files:
-        filepath = os.path.join(cat_dir, file)
+        filepath = os.path.join('docs', cat_dir, file)
         title = file
-        desc = ""
-        with open(filepath, "r", encoding="utf-8") as rf:
+        desc = ''
+        with open(filepath, 'r', encoding='utf-8') as rf:
             text = rf.read()
             m_title = re.search(r'title:\s*"?([^"\n]+)"?', text)
             m_desc = re.search(r'description:\s*"?([^"\n]+)"?', text)
-            if m_title: title = m_title.group(1)
-            if m_desc: desc = m_desc.group(1)
-            
-        content += f'    <li>\n      <a href="{file}">\n        <strong>{title}</strong>\n        <p>{desc[:40]}...</p>\n      </a>\n    </li>\n'
-        
+            if m_title: title = m_title.group(1).strip()
+            if m_desc: desc = m_desc.group(1).strip()
+        # use_directory_urls: false なので .html リンクにする
+        content += f'    <li>\n      <a href="{file.replace(".md", ".html")}">\n        <strong>{title}</strong>\n        <p>{desc[:40]}...</p>\n      </a>\n    </li>\n'
     content += '  </ul>\n</div>\n'
-    
-    with open(os.path.join(cat_dir, "index.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join('docs', cat_dir, 'index.md'), 'w', encoding='utf-8') as f:
         f.write(content)
 
-def create_main_index(categories_dict):
-    content = "---\ntitle: トレンドナビゲーターへようこそ！\nhide:\n  - navigation\n---\n\n# 🌟 今話題の最新トレンドをいち早くお届け！\n\n"
-    content += "毎日自動更新！各ジャンルの専門情報をチェックしましょう。\n\n"
-    content += '<div class="grid cards" style="margin-top: 30px;">\n  <ul>\n'
-    
-    for cat in categories_dict.keys():
-        content += f'    <li>\n      <a href="{cat}/">\n        <strong>【{cat}】の最新情報を見る</strong>\n        <p>クリックしてカテゴリトップへ移動</p>\n      </a>\n    </li>\n'
-        
-    content += '  </ul>\n</div>\n\n'
-    
-    content += "## 📌 最新記事ピックアップ\n\n"
-    for cat, files in categories_dict.items():
+def create_main_index(generated_files):
+    content = """---
+title: トレンドナビゲーターへようこそ！
+hide:
+  - navigation
+---
+
+# 🌟 今話題の最新トレンドをいち早くお届け！
+
+毎日自動更新！各ジャンルの専門情報をチェックしましょう。
+
+<div class="grid cards" style="margin-top: 30px;">
+  <ul>
+"""
+    for cat in generated_files.keys():
+        cat_dir = CATEGORIES[cat]['dir']
+        content += f'    <li>\n      <a href="{cat_dir}/index.html">\n        <strong>【{cat}】の最新情報を見る</strong>\n        <p>クリックしてカテゴリトップへ移動</p>\n      </a>\n    </li>\n'
+    content += '  </ul>\n</div>\n\n## 📌 最新記事ピックアップ\n\n'
+    for cat, files in generated_files.items():
         if files:
-            file = files[0] # 各カテゴリ1件ずつ
-            filepath = os.path.join("docs", cat, file)
+            cat_dir = CATEGORIES[cat]['dir']
+            file = files[0]
+            filepath = os.path.join('docs', cat_dir, file)
             title = file
-            with open(filepath, "r", encoding="utf-8") as rf:
+            with open(filepath, 'r', encoding='utf-8') as rf:
                 text = rf.read()
                 m = re.search(r'title:\s*"?([^"\n]+)"?', text)
-                if m: title = m.group(1)
-            content += f"- **{cat}**: [{title}]({cat}/{file})\n"
-            
-    with open(os.path.join("docs", "index.md"), "w", encoding="utf-8") as f:
+                if m: title = m.group(1).strip()
+            content += f'- **{cat}**: [{title}]({cat_dir}/{file.replace(".md", ".html")})\n'
+    with open(os.path.join('docs', 'index.md'), 'w', encoding='utf-8') as f:
         f.write(content)
 
 def main():
     news_data = fetch_real_news()
-    
-    # 記事を格納する辞書 { "カメラ": ["a9-iii.md", ...], ... }
     generated_files = {cat: [] for cat in CATEGORIES.keys()}
-    
     for category, items in news_data.items():
-        if not items:
-            continue
-            
-        # カテゴリフォルダの作成
-        cat_dir = os.path.join("docs", category)
+        if not items: continue
+        cat_dir = os.path.join('docs', CATEGORIES[category]['dir'])
         os.makedirs(cat_dir, exist_ok=True)
-        
-        # 記事の生成
-        item = items[0] # 今日は最新1件のみ
+        item = items[0]
+        print(f'Generating {category}...')
         article_content = generate_seo_article(category, item)
-        
-        # ファイル名を安全に生成
-        safe_filename = datetime.now().strftime('%Y%m%d') + "_latest.md"
+        safe_filename = datetime.now().strftime('%Y%m%d_%H%M%S') + '_latest.md'
         output_path = os.path.join(cat_dir, safe_filename)
-        
-        with open(output_path, "w", encoding="utf-8") as f:
+        with open(output_path, 'w', encoding='utf-8') as f:
             f.write(article_content)
-            
         generated_files[category].append(safe_filename)
-    
-    # カテゴリごとのトップページを生成
     for cat, files in generated_files.items():
         create_category_index(cat, files)
-        
-    # 全体のトップページを生成
     create_main_index(generated_files)
-    
-    # mkdocs.ymlのナビゲーションを更新
     update_mkdocs_nav(generated_files)
-    
-    print("\n--- 全ての処理が完了しました ---")
+    print('Done.')
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

@@ -42,20 +42,21 @@ extra:
   - icon: fontawesome/brands/instagram
     link: https://instagram.com/
     name: 公式Instagram
+use_directory_urls: false
 nav:
 - 全体のトップページ: index.md
 - カメラ:
-  - カメラのトップページ: カメラ/index.md
-  - α9 III登場！グローバルシャッター搭載で歪みゼロの革命カメラ: カメラ/20260831_latest.md
+  - カメラのトップページ: camera/index.md
+  - 【テスト記事】: camera/sample.md
 - 釣り具:
-  - 釣り具のトップページ: 釣り具/index.md
-  - シマノ26ステラがついに登場！最高峰リールの進化点と魅力を徹底解説: 釣り具/20260831_latest.md
+  - 釣り具のトップページ: fishing/index.md
+  - 【テスト記事】: fishing/sample.md
 - コスメ:
-  - コスメのトップページ: コスメ/index.md
-  - 2026秋の新作保湿リップ決定版！乾燥に負けないおすすめ人気3選: コスメ/20260831_latest.md
+  - コスメのトップページ: cosmetics/index.md
+  - 【テスト記事】: cosmetics/sample.md
 - ゲーミングデバイス:
-  - ゲーミングデバイスのトップページ: ゲーミングデバイス/index.md
-  - 驚異の49g！Logicool新作超軽量ワイヤレスゲーミングマウス誕生: ゲーミングデバイス/20260831_latest.md
+  - ゲーミングデバイスのトップページ: gaming/index.md
+  - 【テスト記事】: gaming/sample.md
 - ゲームソフト:
-  - ゲームソフトのトップページ: ゲームソフト/index.md
-  - ファンタジーワールドIXの発売日はいつ？新システムと魅力を徹底解説: ゲームソフト/20260831_latest.md
+  - ゲームソフトのトップページ: game/index.md
+  - 【テスト記事】: game/sample.md
