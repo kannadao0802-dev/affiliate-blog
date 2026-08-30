@@ -1,0 +1,95 @@
+/* 見出しのデザインをリッチに */
+.md-typeset h1 {
+    font-size: 1.8em;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--md-primary-fg-color);
+    margin-bottom: 20px;
+}
+
+.md-typeset h2 {
+    border-bottom: 2px solid var(--md-primary-fg-color);
+    padding-bottom: 0.3em;
+    margin-top: 1.8em;
+    font-weight: bold;
+}
+
+.md-typeset h3 {
+    border-left: 5px solid var(--md-accent-fg-color);
+    padding-left: 10px;
+    margin-top: 1.5em;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 10px;
+    border-radius: 0 4px 4px 0;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3 {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* アイキャッチ画像のスタイル */
+.eyecatch-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+}
+
+/* アフィリエイトリンクボタン風装飾 */
+.affiliate-btn {
+    display: inline-block;
+    background-color: #ff9900;
+    color: white !important;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(255, 153, 0, 0.3);
+    transition: all 0.2s;
+    margin: 10px 0;
+    width: 100%;
+    max-width: 350px;
+}
+
+.affiliate-btn:hover {
+    background-color: #e68a00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 153, 0, 0.4);
+}
+
+/* トップページのカードデザイン */
+.grid.cards ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+.grid.cards li {
+    border-radius: 0.2rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.grid.cards li:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+.grid.cards a {
+    display: block;
+    padding: 1rem;
+    color: inherit;
+    text-decoration: none;
+}
+.grid.cards a:hover {
+    color: inherit;
+}
+.grid.cards .twemoji {
+    color: var(--md-primary-fg-color);
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+}

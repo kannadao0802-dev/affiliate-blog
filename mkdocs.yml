@@ -1,0 +1,57 @@
+site_name: トレンドナビゲーター - 厳選アイテム速報
+site_description: カメラ・釣り具・コスメ・ゲーミングデバイスの最新情報と徹底レビューをお届けするメディア
+site_url: https://example.com
+
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.tabs # 上部タブ
+    - navigation.sections # 左サイドバーのセクション
+    - navigation.top # トップへ戻る
+    - navigation.footer # 記事下部の「次へ」「前へ」リンク（回遊性UP）
+    - search.suggest # 検索サジェスト
+    - search.highlight # 検索キーワードハイライト
+    - header.autohide
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: ダークモード
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモード
+  font:
+    text: "Noto Sans JP"
+    code: "Fira Code"
+
+extra_css:
+  - stylesheets/extra.css
+
+copyright: Copyright &copy; 2026 トレンドナビゲーター All Rights Reserved.
+
+extra:
+  social:
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/
+      name: 公式Twitter
+    - icon: fontawesome/brands/instagram
+      link: https://instagram.com/
+      name: 公式Instagram
+
+nav:
+  - トップページ: index.md
+  - 最新ニュース一覧:
+    - カメラ最新情報: カメラ_latest.md
+    - 釣り具最新情報: 釣り具_latest.md
+    - コスメ最新情報: コスメ_latest.md
+    - ゲーミング最新情報: ゲーミングデバイス_latest.md
+    - ゲームソフト最新情報: ゲームソフト_latest.md
