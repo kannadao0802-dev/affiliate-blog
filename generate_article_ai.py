@@ -19,7 +19,7 @@ CATEGORIES = {
     'ゲーミングデバイス': {'url': 'https://prtimes.jp/tv/pc.xml', 'keyword': 'ゲーミング', 'dir': 'gaming'},
     'ゲームソフト': {'url': 'https://prtimes.jp/tv/game.xml', 'keyword': '', 'dir': 'game'}
 }
-AFFILIATE_TAG = 'your_affiliate_id-22'
+AFFILIATE_TAG = 'kouno0802-22'
 
 def fetch_real_news():
     fallbacks = {
